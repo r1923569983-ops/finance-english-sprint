@@ -1,4 +1,4 @@
-const CACHE='finance-study-mobile-v4';
+const CACHE='finance-study-mobile-v5';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('finance-study-mobile-')&&k!==CACHE).map(k=>caches.delete(k)))).then(async()=>{await self.clients.claim();const windows=await self.clients.matchAll({type:'window'});for(const client of windows)client.navigate(client.url).catch(()=>{})})));
